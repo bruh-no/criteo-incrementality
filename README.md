@@ -10,6 +10,12 @@ Confirmed that there is no leakage into the control data (confirmed by 02_sanity
 
 ![Covariate balance](reports/balance.png)
 
+**Phase 2: The Main Effects of Ad Eligibility**
+Compared to the control group, visits increased by 27.1% (95% CI: 26.2%–28.0%) and conversions increased by 59.4% (95% CI: 54.3%-64.6%) . I confirmed the legitimacy of these numbers by computing the intervals with the Delta method and checking them with a bootstrap. However, these numbers are from unadjusted estimates and the next phase of this project investigates the impact of adjusting the imbalance of user features on these estimates.
+
+![Main Effects](reports/main_effect.png)
+
+
 ## Data
 Criteo Uplift Prediction Dataset v2.1 ([Hugging Face](https://huggingface.co/datasets/criteo/criteo-uplift)),
 licensed CC BY-NC-SA 4.0. The data is not included in this repo.
