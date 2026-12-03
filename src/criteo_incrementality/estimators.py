@@ -1,5 +1,7 @@
 import numpy as np
 from scipy import stats
+from sklearn.base import clone
+import statsmodels.formula.api as smf
 
 
 def diff_in_proportions(x_t, n_t, x_c, n_c, alpha=0.05):
@@ -51,3 +53,24 @@ def bootstrap_rel_lift(x_t, n_t, x_c, n_c, n_boot=10_000, alpha=0.05, seed=42):
 
     ci_low, ci_high = np.percentile(rel_boot, [100 * alpha / 2, 100 * (1 - alpha / 2)])
     return {"rel_ci_low": float(ci_low), "rel_ci_high": float(ci_high)}
+
+def cross_fit_predictions(df, features, target, fold, model):
+    preds = np.full(len(df), np.nan)
+    for k in np.unique(fold):
+        train = df[fold != k]
+        m = clone(model)
+        m.fit(train[features], train[target])
+        preds[fold == k] = m.predict_proba(df.loc[fold == k, features])[:, 1]
+    return preds
+
+def adjusted_lift(df, formula, alpha = 0.05):
+    reg = smf.ols(formula, data = df).fit(cov_type = "HC1")
+    coef = reg.params["treatment"]
+    se = reg.bse["treatment"]
+
+    z_crit = stats.norm.ppf(1 - alpha / 2)
+
+    ci_low, ci_high = coef - z_crit * se, coef + z_crit * se
+
+    return {"coef": float(coef), "se": float(se),
+            "ci_low": float(ci_low), "ci_high": float(ci_high)}

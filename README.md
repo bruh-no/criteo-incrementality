@@ -15,6 +15,19 @@ Compared to the control group, visits increased by 27.1% (95% CI: 26.2%–28.0%)
 
 ![Main Effects](reports/main_effect.png)
 
+**Phase 3: Data Adjustment Findings**
+
+| Outcome | Method | Absolute lift (95% CI) | Relative lift |
+|---|---|---|---|
+| Visits | Unadjusted | 0.0103 (0.0101–0.0106) | 27.1% |
+| Visits | Linear adjustment | 0.0070 (0.0067–0.0072) | 18.3% |
+| Visits | **CUPAC** | **0.0063 (0.0061–0.0066)** | **16.6%** |
+| Conversions | Unadjusted | 0.00115 (0.00109–0.00122) | 59.4% |
+| Conversions | Linear adjustment | 0.00092 (0.00085–0.00098) | 47.3% |
+| Conversions | **CUPAC** | **0.00090 (0.00084–0.00096)** | **46.5%** |
+
+In this phase, I ran linear adjustment and CUPAC (cross fitted lightGBM prediction) on visits and conversions in order to investigate how the estimates would change as I accounted for other variables in the data. These findings actually had substantial change, lowering the relative lift from about 27.1% to 16.6% for the visits and from 59.4% to 46.5% for conversions (CUPAC). The reason is that the original findings in Phase 2 did not take other features into account and in this phase it was discovered that treated users had more of features that predict visiting and conversion, meaning part of the original lift was not caused by the ads. However, while these findings did yield substantial results, this adjustment only corrects imbalance in the features in the dataset, so bias could still remain. Also relative lifts are approximate and not exact.
+
 
 ## Data
 Criteo Uplift Prediction Dataset v2.1 ([Hugging Face](https://huggingface.co/datasets/criteo/criteo-uplift)),
