@@ -28,6 +28,10 @@ Compared to the control group, visits increased by 27.1% (95% CI: 26.2%–28.0%)
 
 In this phase, I ran linear adjustment and CUPAC (cross fitted lightGBM prediction) on visits and conversions in order to investigate how the estimates would change as I accounted for other variables in the data. These findings actually had substantial change, lowering the relative lift from about 27.1% to 16.6% for the visits and from 59.4% to 46.5% for conversions (CUPAC). The reason is that the original findings in Phase 2 did not take other features into account and in this phase it was discovered that treated users had more of features that predict visiting and conversion, meaning part of the original lift was not caused by the ads. However, while these findings did yield substantial results, this adjustment only corrects imbalance in the features in the dataset, so bias could still remain. Also relative lifts are approximate and not exact.
 
+**Phase 4 Wald Estimator**
+Previously, phases 2 and 3 adjusted the lift by looking at user eligibilitys effect on visits and conversions. However, only 3.6% of users that were eligible were ever shown an ad, so we investigate the ad's effect per exposed user. In using the Wald Estimator, dividing the original estimated coefficient by the share of treated and exposed users rate, I found that the probability of visiting increased by 17.6 percentage points (16.9-18.3) and conversion by about 2.5 (2.3-2.7) percentage points (CUPAC). I did not simply compare exposed users versus control users since that comparison suffers from selection bias. Naively, that gap would be about 37.6 percentage points, significantly greater than the real effect. Additionally, treated users who were never shown the ad visited less than control (3.49% vs 3.82%), further showing that the exposure goes disproportionately to heavier browsers.
+
+![Phase 4 Bias](reports/phase4_bias.png)
 
 ## Data
 Criteo Uplift Prediction Dataset v2.1 ([Hugging Face](https://huggingface.co/datasets/criteo/criteo-uplift)),
