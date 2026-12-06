@@ -33,6 +33,29 @@ Previously, phases 2 and 3 adjusted the lift by looking at user eligibilitys eff
 
 ![Phase 4 Bias](reports/phase4_bias.png)
 
+**Phase 5 Minimum Detectable Effect**
+In this phase, we investigated both the minimum detectable effect and required sample size for all of our methods in phase 3. In our findings displayed below for sample size, we found that conversions needed about 20 times more (12.8M vs 624k) samples in order confidently find a 5% effect tested at both an 85/15 and 50/50 split for control and treatment, while visits needed a substantially smaller amount. This makes sense, being that the base rate for conversions was much smaller, meaning that we would have to have a lot of data in order to accurately assess the rare event. Additionally, in this case it makes sense for a company such as Criteo to utilize the 85/15 split, being that an advertisement company might not want to split advertisements 50/50 as they would lose out on a large amount of revenue, so even though 50/50 is more efficient statistically speaking, it is a trade off for revenue from a business standpoint.
+
+As for the MDE, we found that all methods utilized for visits could reliably detect a 1% effect at minimum and conversions could reliably detect an effect of 5% at minimum. The 17% and 46% effect findings for visits and conversions, respectively, rise well above these thresholds, cementing their reliability. Furthermore, we can see that CUPAC lowered the MDE the most for both visits and conversions, meaning that smaller sample sizes are needed for the same effect, reducing sample size by 30% for visits, useful for future experiments if needed.
+
+*Users needed to detect a 5% relative lift (80% power, α = 0.05)*
+| metric     |    n_85_15 |   n_50_50 |   ratio |
+|:-----------|-----------:|----------:|--------:|
+| visit      |    624,422 |   323,758 |    1.93 |
+| conversion | 12,778,863 | 6,630,194 |    1.93 |
+
+
+*Minimum detectable effect of this experiment (relative, 80% power)*
+| outcome    | method     | rel_mde   |
+|:-----------|:-----------|:----------|
+| visit      | Unadjusted | 1.07%     |
+| visit      | Linear     | 0.93%     |
+| visit      | CUPAC      | 0.89%     |
+| conversion | Unadjusted | 4.97%     |
+| conversion | Linear     | 4.67%     |
+| conversion | CUPAC      | 4.65%     |
+
+
 ## Data
 Criteo Uplift Prediction Dataset v2.1 ([Hugging Face](https://huggingface.co/datasets/criteo/criteo-uplift)),
 licensed CC BY-NC-SA 4.0. The data is not included in this repo.
