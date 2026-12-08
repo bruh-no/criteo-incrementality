@@ -60,6 +60,10 @@ In this phase, my goal was to properly investigate if certain groups of users we
 
 ![Qini curve](reports/phase6_qini.png)
 
+**Phase 7 Validation tests**
+In this phase I added tests on simulated data where the true effect is known to make sure statistical methods used throughout were working as intended: false positive rate (~5%), coverage of absolute and relative CI (~95%), power of the sample size formula (~80%), and agreement of regression and two proportion estimators.
+Run these tests with `uv run pytest`
+
 ## Data
 Criteo Uplift Prediction Dataset v2.1 ([Hugging Face](https://huggingface.co/datasets/criteo/criteo-uplift)),
 licensed CC BY-NC-SA 4.0. The data is not included in this repo.
