@@ -2,6 +2,8 @@
 
 Does online advertising cause users to visit a site, and for which people? An end-to-end analysis of a 13.9M-user randomized ad experiment, in SQL (DuckDB) and Python.
 
+**[Read the one-page summary →](reports/memo.md)**
+
 ## Findings so far
 
 **Phase 1: Is the experiment trustworthy?**
